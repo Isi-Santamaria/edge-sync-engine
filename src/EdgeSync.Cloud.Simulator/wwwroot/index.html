@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>North Valley · Fleet simulator</title>
+  <link rel="stylesheet" href="/fleet.css">
+  <script src="/fleet.js" defer></script>
+</head>
+<body>
+<header><strong><span>◈</span> EDGE SYNC</strong><div>Cloud simulator</div><div id="status" role="status">Connecting</div></header>
+<main>
+  <section class="title">
+    <div><small>DIRECT DATABASE SIMULATION</small><h1>North Valley</h1></div>
+    <div class="metric"><small>ENROLLED</small><b id="total">—</b></div>
+    <div class="metric"><small>LAST AIRBORNE</small><b id="flying">—</b></div>
+    <div class="metric"><small>ROWS / SEC</small><b id="rate">—</b></div>
+    <div class="metric"><small>GENERATED</small><b id="generated">—</b></div>
+    <div class="metric"><small>DELIVERED</small><b id="written">—</b></div>
+    <div class="metric"><small>DISCARDED</small><b id="discarded">—</b></div>
+  </section>
+  <div id="areas"></div>
+  <div class="legend"><span>▲ Drone</span><span>■ Vehicle</span><span>● Person</span><span class="stale">Amber · Last known position</span><span>Local grid · 100 m · North up</span></div>
+  <section class="toolbar">
+    <h2>Direct fleet</h2>
+    <label>Show <select id="filter"><option value="">All organisations</option></select></label>
+  </section>
+  <div class="scroll">
+    <table><thead><tr><th>Asset</th><th>Connectivity</th><th>Link</th><th>Last report</th><th>Success</th><th>Phase</th><th>Speed</th><th>Height AGL</th><th>Heading</th><th>Battery</th><th>Lat / Lon</th></tr></thead>
+    <tbody id="rows"></tbody></table>
+  </div>
+  <footer>Local diagnostics · Includes observers outside operation views · UTC <time id="last">—</time></footer>
+</main>
+</body>
+</html>

@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Shared/CloudDatabase.cs" Link="CloudDatabase.cs" />
     <PackageReference Include="dbup-postgresql" Version="7.0.1" />
     <EmbeddedResource Include="Scripts/*.sql" />
     <PackageReference Include="DotNetEnv" Version="3.2.0" />

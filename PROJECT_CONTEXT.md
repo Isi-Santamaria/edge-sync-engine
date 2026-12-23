@@ -31,15 +31,34 @@ can change visibility even when no asset record changes.
   schema. Use embedded, ordered DbUp migrations and local PostgreSQL with PostGIS.
 - Keep cloud application objects in `public` for straightforward queries and
   ER diagrams. Group migrations by domain without creating domain schemas.
+- The local demo database is disposable. It may be recreated during development.
+  Compose provisions the empty database. DbUp must rebuild the schema and
+  reference data and synthetic scenario in one unconditional migration sequence.
+  This applies only to this project's local demo database.
+- Database migrations are append-only. Include data corrections and backfills
+  in the migration sequence so upgrades and clean builds converge on the
+  same schema and baseline data.
 - Operations combine explicitly assigned assets and contributed overlays.
   Distinguish permission to join, actual attendance and location sharing.
   An observer can join without sharing a location.
 - System-managed overlays can list assets or resolve membership dynamically.
   One overlay contains only its owner's assets. Users combine authorised
   overlays across organisations, including outside operations.
-- The initial simulator will write directly to the local database in batches.
-  Real device connections and WebSocket load generation come later.
-- Keep one week of cloud history for the demo. Exclude partitioning and
+- Run the real-time simulator as an ASP.NET Core web app with a background
+  worker and local dashboard. No acceleration. Simulate all explicitly
+  enrolled assets independently of operation membership or sharing consent.
+  Drones launch, survey, return to the assigned vehicle, land and recharge.
+  Direct database writers and future device clients use separate assets
+  and location sources. New assets are outside direct simulation by default.
+- Vary vehicle and walking patrol stops up to 30 seconds. Keep drone
+  recharge at two minutes aboard the carrier. Each direct patrol uses
+  an explicit operation circle as a geographic limit, independent
+  of participation. Check positions after GPS noise, before committing history.
+- Space direct reports at least one second apart per asset. Simulate jitter,
+  random loss and blackouts independently. Discard missed reports while
+  movement continues. Reserve buffering and replay for the edge server.
+- Keep 24 hours of cloud location history by capture time. Run cleanup in
+  the database container independently of tracking. Exclude partitioning and
   federation. Never assume this expiry policy applies to pending edge uploads.
 
 ## Recovery requirements

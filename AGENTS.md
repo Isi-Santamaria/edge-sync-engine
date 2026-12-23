@@ -17,6 +17,9 @@ Treat examples, proposed endpoints and suggested limits as provisional.
 
 ## Working style
 
+- Keep prototype changes small. Use the next numbered DbUp migration for
+  every schema change, reference or seed data change, backfill and correction.
+  Never edit or rename applied migrations or patch a database by hand.
 - For design discussions, keep prose short. Use Mermaid sequence diagrams
   to show who commits what, how a failure occurs and where a retry resumes.
 - For implementation, work in small end-to-end steps. Keep domain decisions
@@ -28,9 +31,10 @@ Treat examples, proposed endpoints and suggested limits as provisional.
 
 ## Verification and handoff
 
-- Run relevant builds and tests. For persistence changes, exercise real
-  PostgreSQL transaction boundaries, interrupted requests and replay.
-  For permission changes, test both access grants and removal of cached data.
+- Do not add tests, test projects, test scripts or runners to this repository.
+  Use relevant builds and manual verification. For persistence changes,
+  inspect transaction boundaries and replay behaviour. For permission
+  changes, check access grants and removal of cached data.
 - Check Markdown links, diagrams and whitespace when editing documentation.
   Report checks run and any material gaps accurately.
 - After meaningful work, refresh [Current state](CURRENT_STATE.md) in place.
