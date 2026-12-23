@@ -1,0 +1,21 @@
+name: edge-sync-cloud
+services:
+  postgres:
+    image: postgis/postgis:19-3.7
+    entrypoint: ["/bin/bash", "/opt/edge-sync/start-postgres.sh"]
+    environment:
+      POSTGRES_DB: ${EDGE_SYNC_DB:?Set EDGE_SYNC_DB in Docker/.env}
+      POSTGRES_USER: ${EDGE_SYNC_USER:?Set EDGE_SYNC_USER in Docker/.env}
+      POSTGRES_PASSWORD: ${EDGE_SYNC_PASSWORD:?Set EDGE_SYNC_PASSWORD in Docker/.env}
+    ports:
+      - "127.0.0.1:${EDGE_SYNC_PORT:?Set EDGE_SYNC_PORT in Docker/.env}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./start-postgres.sh:/opt/edge-sync/start-postgres.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  postgres_data:
